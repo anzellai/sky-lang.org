@@ -74,7 +74,7 @@ hero =
                   , Font.alignCenter
                   ]
                   [ Ui.text
-                        "If it compiles, it works. Sky is a typed functional language with Elm syntax that compiles to Go. No nulls, no exceptions, and every effect is a typed Task. One codebase runs as a web app, a wasm client, a terminal UI, a CLI, or a desktop and mobile app. You need Go 1.25 or later on your PATH."
+                        "If it compiles, it works. Sky is a typed functional language with Elm syntax that compiles to Go. No nulls, no exceptions, and every effect is a typed Task. One codebase runs as a web app, a wasm client, a terminal UI, a CLI, or a desktop and mobile app. You need Go 1.26 or later on your PATH."
                   ]
             , installPill
             , Ui.row
@@ -1004,7 +1004,7 @@ ctaSection =
                   , Font.alignCenter
                   ]
                   [ Ui.text
-                        "Install Sky (needs Go 1.25 or later). Bootstrap your first project. Ship a single binary."
+                        "Install Sky (needs Go 1.26 or later). Bootstrap your first project. Ship a single binary."
                   ]
             , installBlockWithCopy
             , Ui.el
