@@ -327,6 +327,7 @@ app =
                    })
         |> App.withHead Seo.headFor
         |> App.withConsoleAuth ConsoleAuth.consoleAdmin
+        |> App.withTrustedProxies [ "127.0.0.1", "::1" ]
 
 
 main =
