@@ -72,6 +72,8 @@ check_flash() {
         report 0 "$1" "HTTP 403 from the RPC guard"
     elif [ "$status" = 400 ] && printf '%s' "$body" | grep -q 'spa_forge'; then
         report 0 "$1" "HTTP 400, spa_forge: a value the server did not send"
+    elif [ "$status" = 409 ] && printf '%s' "$body" | grep -q '"spa_stale"'; then
+        report 0 "$1" "HTTP 409, spa_stale: a value the server has since replaced (no arm runs)"
     elif [ "$status" = 200 ] && printf '%s' "$body" | grep -q '"message":"Sign in required."'; then
         report 0 "$1" "HTTP 200, flash: Sign in required."
     else
@@ -89,6 +91,8 @@ check_list() {
         report 0 "$1" "HTTP 403 from the RPC guard"
     elif [ "$status" = 400 ] && printf '%s' "$body" | grep -q 'spa_forge'; then
         report 0 "$1" "HTTP 400, spa_forge: a value the server did not send"
+    elif [ "$status" = 409 ] && printf '%s' "$body" | grep -q '"spa_stale"'; then
+        report 0 "$1" "HTTP 409, spa_stale: a value the server has since replaced (no arm runs)"
     elif [ "$status" = 200 ] && printf '%s' "$body" | grep -q '"posts":\[\]'; then
         report 0 "$1" "HTTP 200, posts: []"
     else
