@@ -128,7 +128,10 @@ validateAt nowMs cookieValue =
         alg = Jwt.hs256 (Secret.fromEnv "SKYLANG_SESSION_SECRET")
         nowSec = nowMs // 1000
     in
-        case Auth.verifyTokenWithAlgorithm alg nowSec cookieValue of
+        case Auth.verifyTokenWithAlgorithm
+                 alg
+                 nowSec
+                 (Secret.fromString cookieValue) of
 
             Err _ ->
                 Nothing

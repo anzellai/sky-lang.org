@@ -31,7 +31,7 @@ jobs:
       SKY_LIVE_STORE: memory
       SKYLANG_SESSION_SECRET: offline-site-smoke-fixture-0123456789abcdef
       SKYLANG_DEV_MODE: '0'
-      ENV: test
+      ENV: development
       GOMAXPROCS: '1'
       SKY_BUILD_SERIAL: '1'
       GOFLAGS: -p=1 -toolexec=${{ github.workspace }}/scripts/ci-go-tool.sh
@@ -67,7 +67,7 @@ jobs:
           sky fmt --check $(git ls-files 'src/*.sky' 'src/**/*.sky' 'tests/*.sky')
           sky check src/Main.sky
           sky build --target web:app src/Main.sky
-          (cd .skyapp/web-app/.split/backend/sky-out && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags '-X sky-app/rt.skyVersion=0.32.5' -o app .)
+          (cd .skyapp/web-app/.split/backend/sky-out && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags '-X sky-app/rt.skyVersion=0.33.1' -o app .)
       - name: Package exact production pair and source content
         run: |
           set -euo pipefail
@@ -102,8 +102,6 @@ jobs:
     env:
       DATABASE_URL: postgresql://website_ci:website_ci_fixture@127.0.0.1:5432/website_ci?sslmode=disable
       SKY_EMBED_POSTGRES: '0'
-      SKY_TEST_MODE: '1'
-      SKY_EMAIL_DRY_RUN: '1'
       SKY_LIVE_STORE: memory
       SKYLANG_SESSION_SECRET: offline-site-smoke-fixture-0123456789abcdef
       SKYLANG_DEV_MODE: '0'

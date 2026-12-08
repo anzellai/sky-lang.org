@@ -24,6 +24,7 @@ import Sky.Core.List as List
 import Sky.Core.Maybe as Maybe
 import Sky.Core.String as String
 import Std.Html as Html exposing (Html)
+import Std.Html.Attributes as Attr
 import Std.Live.Head as Head
 import State exposing (..)
 import Msg exposing (..)
@@ -107,8 +108,9 @@ headFor model =
 --   * copy-to-clipboard delegated handler — listens for clicks on
 --     any element carrying `data-copy="<text>"`, writes that text
 --     to the clipboard, briefly flips the button label to "Copied".
---     Safe under strict CSP because the script ships in the initial
---     server-rendered HTML (no `eval`, no inline event handlers).
+--     It is the same-origin file brand/copy.js, so it runs under the
+--     strict Content-Security-Policy (Sky 0.33 sends it by default and
+--     refuses an inline script).
 siteBehaviorTags : List (Html msg)
 siteBehaviorTags =
     [ Html.node "style" [] [ Html.text "html{scroll-behavior:smooth}" ]
@@ -117,24 +119,11 @@ siteBehaviorTags =
     -- client hydration, which under --target web:app left the nav uncollapsed
     -- and the overflow guard gone. Head <style> via Html.text survives.
     , Html.node "style" [] [ Html.text Common.globalCssText ]
-    , Html.node "script" [] [ Html.text copyDelegationJs ]
+    , Html.node
+          "script"
+          [ Attr.attribute "src" "/brand/copy.js", Attr.attribute "defer" "" ]
+          []
     ]
-
-
-copyDelegationJs : String
-copyDelegationJs =
-    """document.addEventListener('click', function (e) {
-  var btn = e.target && e.target.closest && e.target.closest('[data-copy]');
-  if (!btn) return;
-  e.preventDefault();
-  var text = btn.getAttribute('data-copy') || '';
-  if (!navigator.clipboard) return;
-  navigator.clipboard.writeText(text).then(function () {
-    var original = btn.textContent;
-    btn.textContent = 'Copied!';
-    setTimeout(function () { btn.textContent = original; }, 1500);
-  }).catch(function () {});
-});"""
 
 
 resolveCurrentPost : Model -> Maybe Post
