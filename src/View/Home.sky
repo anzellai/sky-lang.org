@@ -1033,7 +1033,7 @@ installBlockWithCopy : Element Msg
 installBlockWithCopy =
     -- Code block + a copy-to-clipboard button. The button carries
     -- `data-copy="<command>"`; a delegated click listener installed
-    -- via Seo.copyToClipboardScript reads that attribute and writes
+    -- in brand/copy.js (loaded by Seo.siteBehaviorTags) reads that attribute and writes
     -- it to navigator.clipboard.
     Ui.el
         [ Ui.centerX
