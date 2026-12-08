@@ -31,7 +31,7 @@ jobs:
       SKY_LIVE_STORE: memory
       SKYLANG_SESSION_SECRET: offline-site-smoke-fixture-0123456789abcdef
       SKYLANG_DEV_MODE: '0'
-      ENV: test
+      ENV: development
       GOMAXPROCS: '1'
       SKY_BUILD_SERIAL: '1'
       GOFLAGS: -p=1 -toolexec=${{ github.workspace }}/scripts/ci-go-tool.sh
