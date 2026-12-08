@@ -24,7 +24,7 @@ async function guardRoute(route,base,state){
 }
 async function policyTests(){
  const base='https://fixture.invalid';let count=0;const test=f=>{f();count++};
- test(()=>assert.deepEqual(policy.readonlyRpcPaths,['/_rpc/SpaInit_','/_rpc/LoadPosts']));
+ test(()=>assert.deepEqual(policy.readonlyRpcPaths,['/_rpc/SpaInit_','/_rpc/LoadPosts','/_rpc/Navigate']));
  for(const p of ['/_rpc/EditorPublish','/_rpc/EditorSaveDraft','/_rpc/ConfirmDelete','/_rpc/LoadEditPost','/_rpc/Unknown'])test(()=>assert(!allowed('POST',base+p,base)));
  for(const p of ['/auth/callback','/admin','/internal/process'])test(()=>assert(!allowed('GET',base+p,base)));
  test(()=>assert(!allowed('GET','https://foreign.invalid/',base)));test(()=>assert(allowed('POST',base+'/_rpc/LoadPosts',base)));

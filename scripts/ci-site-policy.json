@@ -2,7 +2,8 @@
   "base": "https://sky-lang.org",
   "readonlyRpcPaths": [
     "/_rpc/SpaInit_",
-    "/_rpc/LoadPosts"
+    "/_rpc/LoadPosts",
+    "/_rpc/Navigate"
   ],
   "publicPages": [
     "/",
