@@ -33,8 +33,8 @@ set -e
 
 SERVICE="${SERVICE:-sky-lang-org}"
 DEPLOY_MODE="${DEPLOY_MODE:-live}"
-SKY_VERSION=${SKY_VERSION:-0.33.1}
-GO_VERSION="${GO_VERSION:-1.26.11}"
+SKY_VERSION=${SKY_VERSION:-0.33.2}
+GO_VERSION="${GO_VERSION:-1.27.4}"
 
 APP_DIR="/opt/${SERVICE}"
 DATA_DIR="/var/lib/${SERVICE}"
@@ -171,7 +171,7 @@ if grep -qE '^SKY_CONSOLE_EMBED=on' "$APP_DIR/.env" || command -v sky >/dev/null
         sudo install -m 0755 /tmp/sky-ffi-inspect-sky-linux-x64 /usr/local/bin/sky-ffi-inspect
         sudo rm -f /tmp/sky.tar.gz /tmp/sky-linux-x64 /tmp/sky-ffi-inspect-sky-linux-x64
     fi
-    if grep -qE '^SKY_CONSOLE_EMBED=on' "$APP_DIR/.env" && { ! command -v go >/dev/null || [ "$(go version 2>/dev/null | grep -oE 'go1\.[0-9]+' | cut -d. -f2)" -lt 26 ]; }; then
+    if grep -qE '^SKY_CONSOLE_EMBED=on' "$APP_DIR/.env" && { ! command -v go >/dev/null || ! go version 2>/dev/null | grep -q "go${GO_VERSION} "; }; then
         echo "  installing Go ${GO_VERSION}"
         curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" -o /tmp/go.tgz
         sudo rm -rf /usr/local/go
