@@ -55,7 +55,7 @@
     "src/View/NotFound.sky": "fd5ef65a9d8f49f2660193efe195746fc2f3b9c6545295cc3985a802aac83050",
     "src/View/Response.sky": "7e79de45e208cd423be0891809a8583207326b30d9486e6971b0c958ee69740c",
     "src/View/Seo.sky": "3f34c7791139750c16eb848ffd8463215cb21ec783e0af148407309474b54430",
-    "scripts/verify-admin-rpc-auth.sh": "9e08fe02a0f97b503d789716ff11836e29789d163d1596a9394d34229b352ced",
+    "scripts/verify-admin-rpc-auth.sh": "9c326f9debeaba0422158abc9f871db5423fd80ab9b9cd14674ccb4c3ab5193a",
     "content/posts/01-why-i-built-sky-lang.md": "04013e9987951dd7749f63a2da7308412e5b9b7ef004872d7fe06c0953f841d1",
     "content/posts/02-if-it-compiles-it-works.md": "aadbadd9f21b52b0f1a84495da91c35d43df937ce8db626af66c108329e755a5",
     "content/posts/03-rewriting-the-compiler-in-rust.md": "836a00cf6afdf2b5623d629ab132609daceeaa4571df485bf2228de8d15f1b01",

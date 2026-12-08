@@ -102,12 +102,10 @@ jobs:
     env:
       DATABASE_URL: postgresql://website_ci:website_ci_fixture@127.0.0.1:5432/website_ci?sslmode=disable
       SKY_EMBED_POSTGRES: '0'
-      SKY_TEST_MODE: '1'
-      SKY_EMAIL_DRY_RUN: '1'
       SKY_LIVE_STORE: memory
       SKYLANG_SESSION_SECRET: offline-site-smoke-fixture-0123456789abcdef
       SKYLANG_DEV_MODE: '0'
-      ENV: development
+      ENV: production
       PORT: '38940'
       SKY_LIVE_PORT: '38940'
     steps:
