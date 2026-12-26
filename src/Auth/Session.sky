@@ -26,7 +26,7 @@ import Sky.Core.Crypto as Crypto
 import Sky.Core.Error as Error exposing (Error)
 import Sky.Core.Jwt as Jwt
 import Sky.Core.Result as Result
-import Sky.Core.Secret as Secret
+import Sky.Core.Secret as Secret exposing (Secret)
 import Sky.Core.String as String
 import Sky.Core.System as System
 import Sky.Core.Task as Task
@@ -59,9 +59,9 @@ sessionTtlMs =
 -- | `mintSession githubLogin githubId` — issue a fresh session
 -- cookie + insert a matching row into `admin_sessions`.
 --
--- Returns `Task Error String`, where the String is the JWT to
+-- Returns `Task Error Secret`, where the Secret is the JWT to
 -- drop into the `skylang_admin` Set-Cookie header.
-mintSession : String -> Int -> Task Error String
+mintSession : String -> Int -> Task Error Secret
 mintSession login githubId =
     Crypto.randomToken 16 |> Task.andThen (finishMintSession login githubId)
 
@@ -69,7 +69,7 @@ mintSession login githubId =
 -- | Continuation of `mintSession`: with a fresh token id in hand, read
 -- the clock, sign the HS256 session JWT, and record the matching
 -- `admin_sessions` revocation row. Returns the JWT to set as `skylang_admin`.
-finishMintSession : String -> Int -> String -> Task Error String
+finishMintSession : String -> Int -> String -> Task Error Secret
 finishMintSession login githubId tokenId =
     let
         nowMs <- Time.unixMillis ()
@@ -86,7 +86,7 @@ finishMintSession login githubId tokenId =
         _ <-
             Task.fromResult (Sessions.create tokenId login githubId nowMs expMs)
     in
-        Task.succeed token
+        Task.succeed (Secret.fromString token)
 
 
 -- | `validateCookie cookieValue` — extract + verify a session
