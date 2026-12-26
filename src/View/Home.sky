@@ -601,6 +601,10 @@ features =
                         iconMonitor
                         "From one source to the App Store"
                         "sky package --release --target mobile:ios makes a signed app that passes App Store validation, and --upload testflight sends it to App Store Connect. Std.Bundle sets the icon, permissions, entitlements and the encryption declaration in Sky."
+                  , featureCard
+                        iconCheck
+                        "Elm's Order for sorting"
+                        "compare returns LT, EQ or GT, as in Elm, and List.sortWith takes a comparator of that Order, so a sort reads List.sortWith (\\a b -> compare a.age b.age) people and stays stable. Decimal and Money compare the same way. A type variable with type arguments is now a compile error. New in v0.35."
                   ]
             ])
 

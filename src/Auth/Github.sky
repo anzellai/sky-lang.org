@@ -33,6 +33,7 @@ import Sky.Core.Dict as Dict
 import Sky.Core.Maybe as Maybe
 import Sky.Core.Error as Error exposing (Error)
 import Sky.Core.Result as Result
+import Sky.Core.Secret as Secret exposing (Secret)
 import Sky.Core.String as String
 import Sky.Core.System as System
 import Sky.Core.Task as Task
@@ -221,10 +222,13 @@ handleLogout req =
 -- `sky_sid` reset (a Sky.Live build needs a fresh session so its
 -- `withRequest` hook reads the new cookie) happens on the next hop,
 -- `/admin/signed-in`.
-signedInRedirect : String -> Server.Response
+signedInRedirect : Secret -> Server.Response
 signedInRedirect token =
     Response.redirect "/admin/signed-in"
-        |> Response.withCookie Session.cookieName token (sessionCookieAttrs ())
+        |> Response.withCookie
+               Session.cookieName
+               (Secret.reveal token)
+               (sessionCookieAttrs ())
 
 
 -- ─── /admin/signed-in ─────────────────────────────────────────────
