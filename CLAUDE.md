@@ -78,3 +78,22 @@ resolved by precedence: preferring the cluster would have the app writing to a
 throwaway local directory while the user believes it is talking to the server
 they named. If you are handed a DSN, do not add `--embed` "to be safe" — pick
 the tier the user asked for.
+
+## Moving to a new Sky release — one command
+
+```bash
+python3 -I scripts/bump-sky.py 0.34.5   # the new Sky version
+git diff                                 # review, then commit + PR
+```
+
+It writes the new version everywhere the old one is pinned (`version=` in
+`scripts/ci-install-sky.sh` and its check, the backend `-ldflags` stamp in
+`ci.yml`, `deploy/setup-remote.sh`, the README, and the compiler-version
+checks of `scripts/ci-artifacts.py`, `scripts/production-http.py` and
+`scripts/site-browser.cjs`, plain and regex-escaped), then re-pins every
+`sourceAuthority` hash in `scripts/ci-site-policy.json` that no longer
+matches. Add a new pinned file to its `FILES` list.
+
+The manual production smoke (`production-smoke.yml`) may be dispatched right
+after the deploy: it waits up to 20 minutes for the `ci.yml` run of the same
+commit, and fails only when that CI fails or does not finish in time.
