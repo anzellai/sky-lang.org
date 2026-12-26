@@ -15,8 +15,8 @@ concurrency:
 jobs:
   public-smoke:
     runs-on: ubuntu-24.04
-    # Same30-minute test/deploy envelope; no build, provider, signer or deploy step.
-    timeout-minutes: 30
+    # No build, provider, signer or deploy step.
+    timeout-minutes: 55   # includes up to 20 min waiting for the same-commit CI
     env:
       EXPECTED_APP_COMMIT: ${{ inputs.expected_app_commit }}
     steps:
@@ -43,21 +43,45 @@ jobs:
           node scripts/site-browser.cjs --policy-self-test
       - name: Prove both browsers cannot follow a redirect to another origin
         run: node scripts/site-browser.cjs --redirect-integration
-      - name: Bind the exact successful CI producer
+      - name: Bind the exact successful CI producer (waits up to 20 min for it)
+        # The smoke is often started right after the deploy, while ci.yml for
+        # the same commit is still running. Poll every 30 s: bind the first
+        # successful run; fail at once when every run for the commit has
+        # finished and none succeeded; fail after 20 minutes otherwise.
         id: producer
+        timeout-minutes: 22
         env:
           GH_TOKEN: ${{ github.token }}
+          WAIT_SECONDS: '1200'
         run: |
           set -euo pipefail
-          gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=$EXPECTED_APP_COMMIT&status=success&per_page=5" > /tmp/ci-producer-runs.json
-          python3 - "$EXPECTED_APP_COMMIT" "$GITHUB_OUTPUT" <<'PYCODE'
+          deadline=$(( $(date +%s) + WAIT_SECONDS ))
+          while :; do
+            gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=$EXPECTED_APP_COMMIT&per_page=20" > /tmp/ci-producer-runs.json
+            verdict=$(python3 - "$EXPECTED_APP_COMMIT" "$GITHUB_OUTPUT" <<'PYCODE'
           import json,sys
           expected=sys.argv[1]
-          runs=json.load(open('/tmp/ci-producer-runs.json'))['workflow_runs']
-          chosen=next((r for r in runs if r['head_sha']==expected and r['status']=='completed' and r['conclusion']=='success' and r['path'].split('@')[0]=='.github/workflows/ci.yml'),None)
-          if chosen is None:raise SystemExit('No successful exact-source CI producer')
-          with open(sys.argv[2],'a') as f:f.write('run_id='+str(chosen['id'])+'\n')
+          runs=[r for r in json.load(open('/tmp/ci-producer-runs.json'))['workflow_runs'] if r['head_sha']==expected and r['path'].split('@')[0]=='.github/workflows/ci.yml']
+          chosen=next((r for r in runs if r['status']=='completed' and r['conclusion']=='success'),None)
+          if chosen is not None:
+              with open(sys.argv[2],'a') as f:f.write('run_id='+str(chosen['id'])+'\n')
+              print('success '+str(chosen['id']))
+          elif runs and all(r['status']=='completed' for r in runs):
+              print('failed '+' '.join(str(r['id'])+':'+str(r['conclusion']) for r in runs))
+          else:
+              print('pending '+(' '.join(str(r['id'])+':'+r['status'] for r in runs) or 'no-run-yet'))
           PYCODE
+            )
+            case "$verdict" in
+              success*) echo "CI producer bound: run ${verdict#success }"; exit 0 ;;
+              failed*)  echo "::error::CI for $EXPECTED_APP_COMMIT finished without success (${verdict#failed })"; exit 1 ;;
+            esac
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+              echo "::error::no successful CI run for $EXPECTED_APP_COMMIT after ${WAIT_SECONDS}s (${verdict#pending })"; exit 1
+            fi
+            echo "waiting for CI on $EXPECTED_APP_COMMIT: ${verdict#pending }"
+            sleep 30
+          done
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: website-${{ steps.producer.outputs.run_id }}
