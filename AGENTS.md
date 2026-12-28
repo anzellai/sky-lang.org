@@ -652,10 +652,10 @@ and current. This file is not.
 This repository also has `CLAUDE.md`. Where it is stricter than the kit, the
 stricter rule wins.
 
-<!-- piv:begin contract=1.2 -->
+<!-- piv:begin contract=1.3 -->
 ## PIV
 
-This repository follows PIV 1.2: plan, implement, validate. These rules are mandatory.
+This repository follows PIV 1.3: plan, implement, validate. These rules are mandatory.
 `piv` is the checker. Get it with:
 `curl -fsSLo piv.pyz https://raw.githubusercontent.com/anzellai/piv/dist/v1/piv.pyz`
 Run it with `python3 -I piv.pyz <command>`. `piv.pyz` is never committed.
