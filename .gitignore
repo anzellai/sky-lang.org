@@ -53,3 +53,4 @@ entities.json
 
 # The test-mode file is committed: it holds no secrets.
 !.env.test
+piv-out/
