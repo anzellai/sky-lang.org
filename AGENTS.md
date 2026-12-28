@@ -646,3 +646,15 @@ cookie if you run more than one replica.
 
 When a signature or module is unclear, run `sky doc <Module>` — it is complete
 and current. This file is not.
+
+## PIV kit
+
+This repository also has `CLAUDE.md`. Where it is stricter than the kit, the
+stricter rule wins.
+
+<!-- piv:begin -->
+## PIV method
+
+This repository uses the PIV kit. Read `.piv/PIV.md` before you change anything.
+Repository rules in this file add to the method. They cannot remove a hard rule.
+<!-- piv:end -->
